@@ -1,0 +1,39 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace OOP_5
+{
+    public class StandardShipment : Shipment,IInsurable
+    {
+
+        //public StandardShipment(string trackingCode)
+        //    : base(trackingCode)
+        //{
+        //}
+
+        public StandardShipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+        }
+       
+
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine("Standard Shipment");
+            Console.WriteLine();
+            Console.WriteLine($"Tracking Code : {TrackingCode}");
+            Console.WriteLine($"Description   : {Description}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+        }
+        public override decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5);
+
+       
+
+        public decimal CalculateInsurance() => EstimatedCost * 0.05m;
+
+       
+
+    }
+}
